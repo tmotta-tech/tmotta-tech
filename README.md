@@ -12,18 +12,30 @@
 ### 🛠️ Stack
 
 <p>
-  <img src="https://skillicons.dev/icons?i=py,postgres,linux,docker,git,kotlin,js,cloudflare&perline=8" alt="Python, PostgreSQL, Linux, Docker, Git, Kotlin, JavaScript, Cloudflare" />
+  <img src="https://skillicons.dev/icons?i=py,postgres,githubactions,linux,docker,git,kotlin,js,cloudflare&perline=8" alt="Python, PostgreSQL, Linux, Docker, Git, Kotlin, JavaScript, Cloudflare" />
 </p>
 
 | Área | Tecnologias |
 |---|---|
-| **Dados e automação** | Python (requests, Pandas, Selenium), SQL, PostgreSQL, JSON, APIs REST |
+| **Dados e automação** | Python (requests, Pandas, PyArrow, Selenium), SQL, dbt, DuckDB, Parquet, PostgreSQL, APIs REST |
 | **Infra e operação** | Linux, Shell Script, Docker, Git, redes TCP/IP, SNMP, Windows Server |
 | **Mobile e web** | Kotlin, Jetpack Compose, Coroutines, JavaScript, Cloudflare Workers |
 
 ---
 
 ### 🚀 Projetos
+
+#### 📊 [RioBus Dados](https://github.com/tmotta-tech/riobus-dados) — pipeline de dados abertos do transporte do Rio
+
+> Quando o ônibus aparece no mapa, de quanto tempo atrás é aquela posição?
+
+Coleta o GPS do BRT e dos ônibus municipais a cada 10 minutos, mede a idade de cada posição e registra quando os próprios feeds saem do ar. **[Relatório ao vivo](https://tmotta-tech.github.io/riobus-dados/)**.
+
+- **Ingestão (Python):** download com retry, parsing defensivo e validação, com cada descarte contado por motivo.
+- **Bronze → silver → gold:** Parquet imutável, transformações e testes de dados com **dbt + DuckDB**, deduplicação idempotente.
+- **Orquestração sem servidor:** GitHub Actions agendado, compactação diária e relatório estático no GitHub Pages. Custo zero.
+
+`Python` `SQL` `dbt` `DuckDB` `Parquet` `GitHub Actions` `pytest`
 
 #### 🚌 [RioBus RJ](https://github.com/tmotta-tech/riobus-rj-app) — dados de GPS em tempo real do transporte do Rio
 
