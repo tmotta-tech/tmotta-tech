@@ -37,6 +37,16 @@ Coleta o GPS do BRT e dos ônibus municipais a cada 10 minutos, mede a idade de 
 
 `Python` `SQL` `dbt` `DuckDB` `Parquet` `GitHub Actions` `pytest`
 
+#### 🗂️ [Inventário com histórico](https://github.com/tmotta-tech/inventario-historico) — como era a rede na sexta-feira passada?
+
+Reconstrói o histórico completo de cada equipamento de rede a partir de coletas diárias no estilo SNMP (dados fictícios), numa dimensão **SCD tipo 2** em **PostgreSQL** com **dbt**.
+
+- Distingue renomeação de sujeira no nome, falta de resposta de baixa definitiva e dia sem coleta de equipamento fora do ar; a identidade é o serial, não o IP.
+- O PostgreSQL impede versões sobrepostas com uma restrição de exclusão GiST sobre `daterange`.
+- Carga idempotente com backfill; os 52 eventos reconstruídos batem com o gabarito do gerador em teste automatizado.
+
+`PostgreSQL` `dbt` `SQL` `Python` `pytest` `GitHub Actions`
+
 #### 🚌 [RioBus RJ](https://github.com/tmotta-tech/riobus-rj-app) — dados de GPS em tempo real do transporte do Rio
 
 Consome os feeds abertos da Prefeitura (ônibus municipais, BRT e GTFS) e transforma dados inconsistentes num modelo limpo e confiável.
